@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · UrbanNest</title>
+  <meta name="theme-color" content="#174C3C">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/pages/login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <img src="/images/properties/ext-villa-4.jpg" alt="">
+      <div class="auth-aside__content">
+        <a class="brand brand--light" href="/" aria-label="UrbanNest home"><svg class="brand__mark" viewBox="0 0 28 28" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 14 4l10 7.5"/><path d="M8.5 13.5v4.75a5.5 5.5 0 0 0 11 0V13.5"/></svg><span class="brand__name">Urban<span>Nest</span></span></a>
+        <blockquote class="auth-quote">
+          <p>Shortlist properties, request site visits and track every request from your dashboard.</p>
+          <footer>Buyers, tenants and sellers use the same login.</footer>
+        </blockquote>
+      </div>
+    </aside>
+    <main class="auth-main" id="main" tabindex="-1">
+      <div class="auth-card">
+        <a class="brand auth-mobile-brand" href="/" aria-label="UrbanNest home"><svg class="brand__mark" viewBox="0 0 28 28" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 14 4l10 7.5"/><path d="M8.5 13.5v4.75a5.5 5.5 0 0 0 11 0V13.5"/></svg><span class="brand__name">Urban<span>Nest</span></span></a>
+        <h1>Log in</h1>
+        <p class="sub">Welcome back. Enter your account details.</p>
+
+        <form id="login-form" novalidate>
+          <div class="alert alert-error" data-form-alert hidden></div>
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+          <div class="field">
+            <label class="label" for="password">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+              <button type="button" data-toggle-password aria-label="Show password"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#i-eye"></use></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Log in</button>
+        </form>
+
+        <p class="auth-foot">New to UrbanNest? <a href="/register">Create an account</a></p>
+
+        <div class="demo-box" id="demo-box" hidden>
+          <strong>Local demo accounts</strong> (created by <code>npm run seed</code>):<br>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="aarav.sharma@example.com|Buyer@123">Buyer</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="rohan.mehta@example.com|Seller@123">Seller</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-demo="admin@urbannest.local|Admin@12345">Admin</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
