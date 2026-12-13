@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "buildCommand": "npm run build:vercel",
+  "rewrites": [
+    { "source": "/properties", "destination": "/pages/properties.html" },
+    { "source": "/property", "destination": "/pages/property.html" },
+    { "source": "/login", "destination": "/pages/login.html" },
+    { "source": "/register", "destination": "/pages/register.html" },
+    { "source": "/buyer", "destination": "/pages/buyer-dashboard.html" },
+    { "source": "/seller", "destination": "/pages/seller-dashboard.html" },
+    { "source": "/admin", "destination": "/pages/admin-dashboard.html" }
+  ]
+}

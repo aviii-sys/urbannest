@@ -7,7 +7,9 @@ const express = require('express');
 const helmet = require('helmet');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
+const mongoose = require('mongoose');
 const config = require('./config/env');
+const { connectDB } = require('./config/db');
 const { sanitizeRequest } = require('./middleware/sanitize');
 const { apiLimiter } = require('./middleware/rateLimiters');
 const { errorHandler, apiNotFound } = require('./middleware/errorHandler');
@@ -17,7 +19,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PAGES_DIR = path.join(PUBLIC_DIR, 'pages');
 
 app.disable('x-powered-by');
-if (config.isProduction) app.set('trust proxy', 1);
+if (config.isProduction || config.isVercel) app.set('trust proxy', 1);
 
 // Security headers, including a Content Security Policy that only allows
 // scripts from this origin (blocks injected inline scripts).
@@ -27,7 +29,14 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'"],
-      imgSrc: ["'self'", 'data:', 'blob:', 'https://tile.openstreetmap.org', 'https://*.tile.openstreetmap.org'],
+      imgSrc: [
+        "'self'",
+        'data:',
+        'blob:',
+        'https://tile.openstreetmap.org',
+        'https://*.tile.openstreetmap.org',
+        'https://*.public.blob.vercel-storage.com'
+      ],
       fontSrc: ["'self'"],
       connectSrc: ["'self'"],
       objectSrc: ["'none'"],
@@ -48,6 +57,12 @@ app.use(sanitizeRequest);
 // ---- REST API ----
 app.use('/api', apiLimiter);
 app.get('/api/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
+app.use('/api', async (_req, _res, next) => {
+  if (config.isTest || mongoose.connection.readyState === 1) return next();
+  config.assertValid();
+  await connectDB(config.mongoUri);
+  next();
+});
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/properties', require('./routes/propertyRoutes'));
@@ -80,7 +95,9 @@ for (const [route, file] of Object.entries(PAGES)) {
 
 app.use((req, res, next) => {
   if (req.method !== 'GET') return next();
-  res.status(404).sendFile(path.join(PAGES_DIR, '404.html'));
+  res.status(404).sendFile(path.join(PAGES_DIR, '404.html'), (err) => {
+    if (err && !res.headersSent) res.status(404).type('html').send('<h1>404 - Page not found</h1><p><a href="/">Back to UrbanNest</a></p>');
+  });
 });
 
 app.use(errorHandler);

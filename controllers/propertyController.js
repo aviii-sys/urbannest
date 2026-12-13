@@ -205,7 +205,7 @@ function validateProperty(body, { partial = false } = {}) {
   return check.result();
 }
 
-const imageUrls = (files = []) => files.map((f) => `/uploads/${f.filename}`);
+const imageUrls = (files = []) => files.map((f) => f.blobUrl || `/uploads/${f.filename}`);
 
 /** POST /api/properties  (seller) — multipart/form-data with optional "images" files. */
 async function createProperty(req, res) {

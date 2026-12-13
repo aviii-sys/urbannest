@@ -5,3 +5,5 @@ uploads/*
 npm-debug.log*
 .DS_Store
 coverage/
+public/vendor/
+.vercel
