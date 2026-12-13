@@ -17,6 +17,7 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const PAGES_DIR = path.join(PUBLIC_DIR, 'pages');
 
 app.disable('x-powered-by');
+if (config.isProduction) app.set('trust proxy', 1);
 
 // Security headers, including a Content Security Policy that only allows
 // scripts from this origin (blocks injected inline scripts).
